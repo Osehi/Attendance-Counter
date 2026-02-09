@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,11 +31,11 @@ import com.polishnet.captureattendance.ui.theme.ralewayFontFamily
 @Composable
 fun LocationDropDownMenu() {
 
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by rememberSaveable { mutableStateOf(false) }
 
     val meniItemData = listOf<String>("Count Location", "Left Column", "Middle Column", "Right Column", "Ministers' Column", "EPOP Column", "Tables")
 
-    var countLocation by remember { mutableStateOf(meniItemData[0]) }
+    var countLocation by rememberSaveable { mutableStateOf(meniItemData[0]) }
 
     Box(
         modifier = Modifier.padding(16.dp),

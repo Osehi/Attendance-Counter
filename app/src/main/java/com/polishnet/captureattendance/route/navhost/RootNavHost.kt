@@ -4,6 +4,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.polishnet.captureattendance.route.AppRoutes
 import com.polishnet.captureattendance.screen.Counter
+import com.polishnet.captureattendance.screen.MaleAndFemaleCounter
 
 @Composable
 fun RootNavHost(
@@ -12,7 +13,7 @@ fun RootNavHost(
 
     NavHost(
         navController = navController,
-        startDestination = AppRoutes.Route.COUNTERSCREEN
+        startDestination = AppRoutes.Route.MALEFEMALECOUNTERSCREEN
     ) {
 
         composable(AppRoutes.Screen.CounterScreen.route) {
@@ -21,8 +22,8 @@ fun RootNavHost(
 
 
 
-        composable(AppRoutes.Screen.TickScreen.route) {
-//            TestClicks()
+        composable(AppRoutes.Screen.MaleFemaleCounterScreen.route) {
+            MaleAndFemaleCounter()
         }
 
     }
